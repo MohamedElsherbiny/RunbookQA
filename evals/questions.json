@@ -1,0 +1,90 @@
+[
+  {
+    "id": "disable-loyalty-discount",
+    "question": "How do I turn off the loyalty discount in production?",
+    "expectedSources": ["rb-checkout-errors"],
+    "mustMention": ["az appconfig feature disable", "loyalty-discount"]
+  },
+  {
+    "id": "migration-order",
+    "question": "Should database migrations run before or after deploying the service?",
+    "expectedSources": ["rb-database-migrations"],
+    "mustMention": ["before"]
+  },
+  {
+    "id": "invalid-column-after-deploy",
+    "question": "We just deployed accounts-api and profile requests fail with \"Invalid column name\". What should I do, and has this happened before?",
+    "expectedSources": ["rb-database-migrations", "pm-2026-08-26-skipped-migration"],
+    "mustMention": ["migration", "MarketingOptIn|August|2026-08-26"]
+  },
+  {
+    "id": "flush-redis-db0",
+    "question": "Redis is at 95% memory. Can I flush database 0?",
+    "expectedSources": ["rb-redis-cache"],
+    "mustMention": ["\\b(no|never|don't|do not)\\b", "session"]
+  },
+  {
+    "id": "rollback-duration",
+    "question": "How long does a slot swap rollback take?",
+    "expectedSources": ["rb-rollback"],
+    "mustMention": ["3 minutes|three minutes"]
+  },
+  {
+    "id": "inventory-timeout-settings",
+    "question": "What is the default inventory timeout, and how far can I scale out inventory-api?",
+    "expectedSources": ["rb-inventory-timeouts"],
+    "mustMention": ["5,?000 ?ms|5 seconds", "\\b6\\b|six"]
+  },
+  {
+    "id": "sev1-definition",
+    "question": "What counts as a SEV1?",
+    "expectedSources": ["rb-on-call"],
+    "mustMention": ["5%|5 percent"]
+  },
+  {
+    "id": "postmortem-deadline",
+    "question": "How soon after a SEV1 does the postmortem have to be written?",
+    "expectedSources": ["rb-on-call"],
+    "mustMention": ["5 business days|five business days"]
+  },
+  {
+    "id": "secondary-payment-provider",
+    "question": "Payments are failing because of a provider outage. How do I switch to the backup provider, and who has to approve it?",
+    "expectedSources": ["rb-payment-provider-outage"],
+    "mustMention": ["payments-secondary", "incident commander"]
+  },
+  {
+    "id": "order-backlog",
+    "question": "The order-events queue has 30,000 messages waiting. What should I do?",
+    "expectedSources": ["rb-order-queue-backlog"],
+    "mustMention": ["\\b12\\b|twelve", "az webapp scale"]
+  },
+  {
+    "id": "purge-dead-letters",
+    "question": "Can I purge the order-events dead-letter queue to clear the alert?",
+    "expectedSources": ["rb-order-queue-backlog"],
+    "mustMention": ["approval", "orders team lead"]
+  },
+  {
+    "id": "redis-incident-cause",
+    "question": "Why were all customers logged out in April?",
+    "expectedSources": ["pm-2026-04-03-redis-sessions"],
+    "mustMention": ["FLUSHDB", "database 0|db 0|-n"]
+  },
+  {
+    "id": "certificate-expiry-cause",
+    "question": "Why did automatic certificate renewal fail before the May certificate outage?",
+    "expectedSources": ["pm-2026-05-19-certificate-expiry"],
+    "mustMention": ["_acme-challenge|TXT record", "DNS"]
+  },
+  {
+    "id": "kafka-credentials",
+    "question": "How do I rotate the Kafka cluster credentials?",
+    "answerable": false
+  },
+  {
+    "id": "data-team-phone",
+    "question": "What is the phone number for the data team's on-call engineer?",
+    "answerable": false
+  }
+]

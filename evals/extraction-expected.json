@@ -1,0 +1,10 @@
+[
+  { "id": "pm-2026-02-11-payment-provider", "severity": "SEV1", "rootCauseCategory": "Dependency", "detectedBy": "Alert", "minutesToDetect": 4, "minutesToResolve": 35, "servicesAnyOf": ["payments-api"] },
+  { "id": "pm-2026-04-03-redis-sessions", "severity": "SEV2", "rootCauseCategory": "Operational", "detectedBy": "CustomerReport", "minutesToDetect": 6, "minutesToResolve": 40, "servicesAnyOf": ["web-frontend", "redis"] },
+  { "id": "pm-2026-05-19-certificate-expiry", "severity": "SEV1", "rootCauseCategory": "Configuration", "detectedBy": "Alert", "minutesToDetect": 7, "minutesToResolve": 72, "servicesAnyOf": ["checkout-api", "api.shop.example"] },
+  { "id": "pm-2026-07-08-order-backlog", "severity": "SEV2", "rootCauseCategory": "Capacity", "detectedBy": "Alert", "minutesToDetect": 25, "minutesToResolve": 130, "servicesAnyOf": ["order-processor"] },
+  { "id": "pm-2026-08-26-skipped-migration", "severity": "SEV2", "rootCauseCategory": "Deployment", "detectedBy": "Alert", "minutesToDetect": 4, "minutesToResolve": 42, "servicesAnyOf": ["accounts-api"] },
+  { "id": "pm-2026-09-02-duplicate-loyalty-points", "severity": "SEV2", "rootCauseCategory": "Data", "detectedBy": "CustomerReport", "minutesToDetect": 2100, "minutesToResolve": 2490, "servicesAnyOf": ["loyalty-api"] },
+  { "id": "pm-2026-10-14-inventory-timeouts", "severity": "SEV3", "rootCauseCategory": "Dependency", "detectedBy": "Manual", "minutesToDetect": 90, "minutesToResolve": 240, "servicesAnyOf": ["inventory-api"] },
+  { "id": "pm-2026-11-27-gift-card-checkout", "severity": "SEV1", "rootCauseCategory": "Deployment", "detectedBy": "Alert", "minutesToDetect": 4, "minutesToResolve": 23, "servicesAnyOf": ["checkout-api"] }
+]

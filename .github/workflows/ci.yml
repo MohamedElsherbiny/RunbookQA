@@ -1,0 +1,61 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      run_evals:
+        description: "Also run the QA and extraction evals against the Claude API (uses the ANTHROPIC_API_KEY secret)"
+        type: boolean
+        default: false
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      - run: dotnet restore
+      - run: dotnet build --no-restore -c Release
+      - run: dotnet test --no-build -c Release --logger "trx;LogFileName=results.trx"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-results
+          path: "**/TestResults/*.trx"
+
+  # Calls the real Claude API, so it costs money and only runs when started by hand.
+  evals:
+    if: github.event_name == 'workflow_dispatch' && inputs.run_evals
+    needs: build-test
+    runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+
+      # Reports are still uploaded when some cases fail.
+      - name: QA eval (both strategies)
+        run: dotnet run --project src/RunbookQA.Cli -c Release -- eval || true
+
+      - name: Extraction eval (Message Batches API)
+        run: dotnet run --project src/RunbookQA.Cli -c Release -- extract --batch || true
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-reports
+          path: evals/results/
+
+      - name: Add reports to job summary
+        run: cat evals/results/qa-report.md evals/results/extraction-report.md >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>RunbookQA.Cli</RootNamespace>
+    <AssemblyName>runbookqa</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RunbookQA.Core\RunbookQA.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Ship the corpus and eval files with the build, so the CLI works from any folder. -->
+    <None Include="..\..\corpus\**\*.md" Link="corpus\%(RecursiveDir)%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\evals\*.json" Link="evals\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
